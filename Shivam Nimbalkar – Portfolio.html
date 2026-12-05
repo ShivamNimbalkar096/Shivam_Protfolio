@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shivam Nimbalkar | B.Tech Automation &amp; Robotics Student</title>
+  <meta name="description" content="Portfolio of Shivam Nimbalkar, a first-year B.Tech Automation and Robotics student at MES Wadia College of Engineering, Pune.">
+  <meta name="author" content="Shivam Nimbalkar">
+  <meta name="theme-color" content="#050b1a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+/* ===== Design tokens: change colours/fonts here ===== */
+:root{
+  --bg:#050b1a; --bg2:#081430; --card:#0a1a3a; --line:#17325f;
+  --blue:#2f7bff; --cyan:#00d4ff; --text:#e6efff; --muted:#93a8cf;
+  --head:'Sora',system-ui,sans-serif; --body:'DM Sans',system-ui,sans-serif;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:radial-gradient(1200px 600px at 80% -10%,#0b2a63 0%,transparent 60%),var(--bg);color:var(--text);font:400 1.05rem/1.7 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px;z-index:99}
+.wrap{max-width:1080px;margin:auto;padding:90px 22px 10px}
+h1,h2,h3{font-family:var(--head);line-height:1.2}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:26px;padding-left:16px;border-left:4px solid var(--cyan)}
+h3{font-size:1.05rem;font-weight:600}
+.sub{color:var(--muted);margin:-14px 0 24px}
+p+p{margin-top:14px}
+
+/* Navigation */
+.nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:rgba(5,11,26,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:800 1.3rem var(--head);letter-spacing:.14em;text-decoration:none;color:var(--text)}
+.logo span{color:var(--cyan)}
+.nav nav{display:flex;gap:6px}
+.nav nav a{color:var(--muted);text-decoration:none;font-size:.95rem;padding:6px 12px;border-radius:99px;transition:.2s}
+.nav nav a:hover,.nav nav a.active{color:var(--text);background:var(--card);box-shadow:0 0 0 1px var(--cyan) inset}
+.menu-btn{display:none;background:none;border:0;padding:8px;cursor:pointer}
+.menu-btn i{display:block;width:24px;height:2px;background:var(--text);margin:5px 0;transition:.25s}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:calc(100vh - 60px);padding-top:50px}
+.kicker{color:var(--cyan);font:600 1rem var(--head)}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:800;margin:10px 0}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.college{color:var(--muted);font-weight:500}
+.lead{margin:18px 0 28px;max-width:60ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 24px;border-radius:99px;font:600 .95rem var(--head);text-decoration:none;transition:.25s}
+.btn.primary{background:linear-gradient(90deg,var(--blue),var(--cyan));color:#021027;box-shadow:0 0 22px rgba(0,212,255,.35)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 0 32px rgba(0,212,255,.6)}
+.btn.ghost{border:1px solid var(--cyan);color:var(--cyan)}
+.btn.ghost:hover{background:rgba(0,212,255,.12)}
+.hero-visual{position:relative;text-align:center}
+#arm{width:100%;max-width:420px;border-radius:22px;border:1px solid var(--line);box-shadow:0 0 50px rgba(47,123,255,.25)}
+.photo{position:absolute;top:-16px;right:6%;width:104px;height:104px;border-radius:50%;border:2px solid var(--cyan);background:var(--card);display:grid;place-items:center;overflow:hidden;z-index:2;box-shadow:0 0 24px rgba(0,212,255,.4);font-size:.7rem;line-height:1.3;color:var(--muted)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo small{font-size:.58rem}
+.hint{font-size:.85rem;color:var(--muted);margin-top:10px}
+
+/* Cards & grids */
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:34px;align-items:start}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0}
+.chips li{padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card);transition:.2s}
+.chips li:hover{border-color:var(--cyan);color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 10px 30px rgba(0,212,255,.15)}
+.ic{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#0d2a5c;color:var(--cyan);font:700 .95rem var(--head);margin-bottom:14px}
+.tag{display:inline-block;margin-top:10px;padding:3px 12px;font-size:.82rem;border-radius:99px;background:rgba(47,123,255,.18);color:#8db8ff}
+.wide{padding:30px}.wide:hover{transform:none}
+.ticks{list-style:none;padding:0;margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.ticks li::before{content:"\2713";color:var(--cyan);margin-right:10px;font-weight:700}
+
+/* Timeline */
+.timeline{list-style:none;padding:0 0 0 30px;border-left:2px solid var(--line);margin-left:8px}
+.timeline li{position:relative;padding:0 0 28px 22px}
+.timeline li::before{content:"";position:absolute;left:-41px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.timeline .done::before{background:var(--blue);border-color:var(--blue)}
+.timeline .now::before{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 0 6px rgba(0,212,255,.2)}
+.timeline p{color:var(--muted)}
+
+/* Contact & footer */
+.contact{display:grid;gap:24px}
+dl{display:grid;grid-template-columns:90px 1fr;gap:8px 16px}
+dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}
+footer{margin-top:90px;padding:40px 22px;text-align:center;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.slogan{font:800 clamp(1rem,3vw,1.5rem) var(--head);letter-spacing:.12em;color:var(--text);margin-bottom:10px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--card);border:1px solid var(--cyan);padding:12px 20px;border-radius:12px;transition:.3s;z-index:99;max-width:90vw;font-size:.9rem}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Responsive */
+@media (max-width:860px){
+  .hero,.two{grid-template-columns:1fr}
+  .hero{min-height:auto}
+  .hero-visual{order:-1;margin-top:16px}
+  .menu-btn{display:block}
+  .nav nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:10px 22px 18px;border-bottom:1px solid var(--line);display:none}
+  .nav nav.open{display:flex}
+  .menu-btn[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn[aria-expanded=true] i:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#home">Skip to content</a>
+
+<header class="nav">
+  <a class="logo" href="#home">SHIVAM<span>.</span></a>
+  <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+  <nav id="menu" aria-label="Main">
+    <a href="#home">Home</a><a href="#about">About Me</a><a href="#skills">Skills</a>
+    <a href="#activities">Activities</a><a href="#journey">Learning Journey</a>
+    <a href="#goals">Goals</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero wrap">
+  <div class="hero-text">
+    <p class="kicker">Hello, I'm Shivam Nimbalkar</p>
+    <h1>B.Tech First Year Student<br><em>Automation &amp; Robotics</em></h1>
+    <p class="college">Modern Education Society's Wadia College of Engineering</p>
+    <p class="lead">I am an enthusiastic first-year B.Tech student pursuing Automation and Robotics. I am passionate about exploring technology, programming and innovative solutions. Currently, I am learning C programming and developing my technical and professional skills. I believe in continuous learning, creativity and building a strong engineering foundation.</p>
+    <div class="btns">
+      <a class="btn primary" href="#about">Explore More</a>
+      <a class="btn ghost" href="#contact">Contact Me</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="photo" aria-label="Profile photo placeholder">
+      <img src="images/profile.jpg" alt="Shivam Nimbalkar" onerror="this.remove()">
+      <span>Add your photo<br><small>images/profile.jpg</small></span>
+    </div>
+    <svg id="arm" viewBox="0 0 300 300" role="img" aria-label="Robotic arm that follows your cursor">
+      <defs><pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#12305f" stroke-width=".6"/></pattern></defs>
+      <rect width="300" height="300" rx="22" fill="url(#g)"/>
+      <rect x="110" y="262" width="80" height="14" rx="5" fill="#0c2347" stroke="#00d4ff"/>
+      <line id="l1" x1="150" y1="262" x2="150" y2="170" stroke="#2f7bff" stroke-width="12" stroke-linecap="round"/>
+      <line id="l2" x1="150" y1="170" x2="150" y2="100" stroke="#00d4ff" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="150" cy="262" r="9" fill="#050b1a" stroke="#00d4ff" stroke-width="3"/>
+      <circle id="j" cx="150" cy="170" r="9" fill="#050b1a" stroke="#00d4ff" stroke-width="3"/>
+      <circle id="h" cx="150" cy="100" r="7" fill="#00d4ff"/>
+    </svg>
+    <p class="hint">Move your cursor: the arm follows it.</p>
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <h2>About Me</h2>
+  <div class="two">
+    <div>
+      <p>I am a first-year B.Tech student specializing in Automation and Robotics at Modern Education Society's Wadia College of Engineering, Pune. I am at the start of my engineering journey and I enjoy understanding how machines, code and ideas work together.</p>
+      <p>Right now my focus is on learning C programming and building strong fundamentals. I am also working on communication, teamwork and professional skills through the Group of Personality and Professional Development (GPPD).</p>
+      <p>I am curious, willing to learn new technologies, and excited to turn what I learn into practical projects.</p>
+    </div>
+    <ul class="chips" aria-label="Interests">
+      <li>Automation</li><li>Robotics</li><li>Programming</li><li>Technology</li><li>Innovation</li><li>Problem Solving</li>
+    </ul>
+  </div>
+</section>
+
+<section id="skills" class="wrap">
+  <h2>Skills</h2>
+  <p class="sub">Honest status of where I am today.</p>
+  <div class="grid">
+    <article class="card"><b class="ic">{ }</b><h3>C Programming</h3><span class="tag">Currently Learning</span></article>
+    <article class="card"><b class="ic">&lt;/&gt;</b><h3>Programming Fundamentals</h3><span class="tag">Learning</span></article>
+    <article class="card"><b class="ic">?!</b><h3>Problem Solving</h3><span class="tag">Developing</span></article>
+    <article class="card"><b class="ic">&#9881;</b><h3>Automation</h3><span class="tag">Exploring</span></article>
+    <article class="card"><b class="ic">&#9678;</b><h3>Robotics</h3><span class="tag">Exploring</span></article>
+    <article class="card"><b class="ic">&#8644;</b><h3>Teamwork</h3><span class="tag">Developing</span></article>
+  </div>
+</section>
+
+<section id="activities" class="wrap">
+  <h2>Activities &amp; Participation</h2>
+  <div class="card wide">
+    <h3>Group of Personality and Professional Development (GPPD)</h3>
+    <p>I take part in GPPD at my college, where I build skills beyond the classroom.</p>
+    <ul class="ticks">
+      <li>Participation in group activities</li>
+      <li>Personality development</li>
+      <li>Professional development</li>
+      <li>Teamwork and communication skills</li>
+      <li>Collaborative learning</li>
+    </ul>
+  </div>
+</section>
+
+<section id="journey" class="wrap">
+  <h2>Learning Journey</h2>
+  <ol class="timeline">
+    <li class="done"><h3>Starting my B.Tech journey</h3><p>Began Automation and Robotics at Wadia College of Engineering.</p></li>
+    <li class="now"><h3>Learning C programming</h3><p>Building the base for everything that follows.</p></li>
+    <li><h3>Exploring Automation and Robotics</h3><p>Understanding how automated systems work.</p></li>
+    <li><h3>Developing problem-solving skills</h3><p>Breaking problems into small, testable steps.</p></li>
+    <li><h3>Improving technical knowledge</h3><p>Going deeper in each subject.</p></li>
+    <li><h3>Working towards practical engineering projects</h3><p>Turning learning into things that work.</p></li>
+  </ol>
+</section>
+
+<section id="goals" class="wrap">
+  <h2>Goals</h2>
+  <div class="grid">
+    <article class="card"><h3>Strengthen programming fundamentals</h3></article>
+    <article class="card"><h3>Learn advanced programming languages</h3></article>
+    <article class="card"><h3>Explore robotics and automation technologies</h3></article>
+    <article class="card"><h3>Build practical engineering projects</h3></article>
+    <article class="card"><h3>Improve communication and teamwork</h3></article>
+    <article class="card"><h3>Develop innovative engineering solutions</h3></article>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <h2>Contact Me</h2>
+  <div class="card wide contact">
+    <dl>
+      <dt>Name</dt><dd>Shivam Nimbalkar</dd>
+      <dt>Email</dt><dd><a href="mailto:shivamnimbalkar2408@gmail.com">shivamnimbalkar2408@gmail.com</a></dd>
+      <dt>Phone</dt><dd><a href="tel:+918668222351">+91 8668222351</a></dd>
+      <dt>Location</dt><dd>Pune, Maharashtra, India</dd>
+    </dl>
+    <div class="btns">
+      <a class="btn primary" href="mailto:shivamnimbalkar2408@gmail.com">Send Email</a>
+      <a class="btn primary" href="tel:+918668222351">Call Now</a>
+      <a class="btn ghost" href="#" data-placeholder="LinkedIn">LinkedIn</a>
+      <a class="btn ghost" href="#" data-placeholder="GitHub">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="slogan">LEARN. EXPLORE. INNOVATE. BUILD THE FUTURE.</p>
+  <p>&copy; <span id="year">2026</span> Shivam Nimbalkar &middot; Pune, India</p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+// 1. Mobile menu: open/close the navigation on small screens
+const btn = document.querySelector('.menu-btn');
+const menu = document.getElementById('menu');
+btn.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open);
+});
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  menu.classList.remove('open');
+  btn.setAttribute('aria-expanded', 'false');
+}));
+
+// 2. Highlight the nav link of the section currently on screen
+const links = [...menu.querySelectorAll('a')];
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    }
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section').forEach(s => io.observe(s));
+
+// 3. Small message box (toast) for placeholder buttons
+const toast = document.getElementById('toast');
+let timer;
+document.querySelectorAll('[data-placeholder]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  toast.textContent = 'Add your ' + a.dataset.placeholder + ' link in index.html to activate this button.';
+  toast.classList.add('show');
+  clearTimeout(timer);
+  timer = setTimeout(() => toast.classList.remove('show'), 3500);
+}));
+
+// 4. Footer year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// 5. Robotic arm that follows the cursor (two-link inverse kinematics)
+const svg = document.getElementById('arm');
+const L1 = 92, L2 = 70, BASE = { x: 150, y: 262 };
+const $ = id => document.getElementById(id);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let target = { x: 150, y: 90 }, cur = { ...target };
+
+function draw(t) {
+  const dx = t.x - BASE.x, dy = Math.min(t.y - BASE.y, -20);
+  const d = Math.min(Math.hypot(dx, dy), L1 + L2 - 1);
+  const ang = Math.atan2(dy, dx);
+  const a2 = Math.acos((d * d - L1 * L1 - L2 * L2) / (2 * L1 * L2));
+  const a1 = ang - Math.atan2(L2 * Math.sin(a2), L1 + L2 * Math.cos(a2));
+  const ex = BASE.x + L1 * Math.cos(a1), ey = BASE.y + L1 * Math.sin(a1);
+  const hx = ex + L2 * Math.cos(a1 + a2), hy = ey + L2 * Math.sin(a1 + a2);
+  $('l1').setAttribute('x2', ex); $('l1').setAttribute('y2', ey);
+  $('l2').setAttribute('x1', ex); $('l2').setAttribute('y1', ey);
+  $('l2').setAttribute('x2', hx); $('l2').setAttribute('y2', hy);
+  $('j').setAttribute('cx', ex);  $('j').setAttribute('cy', ey);
+  $('h').setAttribute('cx', hx);  $('h').setAttribute('cy', hy);
+}
+draw(cur);
+if (!still) {
+  window.addEventListener('pointermove', e => {
+    const r = svg.getBoundingClientRect();
+    target = { x: (e.clientX - r.left) / r.width * 300, y: (e.clientY - r.top) / r.height * 300 };
+  });
+  (function loop() {
+    cur.x += (target.x - cur.x) * 0.12;
+    cur.y += (target.y - cur.y) * 0.12;
+    draw(cur);
+    requestAnimationFrame(loop);
+  })();
+}
+
+</script>
+</body>
+</html>
